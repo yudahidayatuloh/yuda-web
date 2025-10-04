@@ -1,0 +1,59 @@
+{{ template "layout" .}}
+
+{{ define "main" }}
+    <div class="container mx-auto p-8">
+        <h1 class="text-4xl mx-10 mb-6 mt-20 font-bold">{{ .Title }}</h1>
+        <h1 class="text-4xl mx-10 mb-6 mt-10 ms-25">Sambutan Kepala Sekolah</h1>
+        <div class="grid grid-cols-1 md:grid-cols-3 ">
+            
+            <div class="text-center space-y-2 my-7">
+                <img class="bg-[#0265af] rounded-lg mx-auto my-auto" width="60%" src="{{ .Profil.Foto }}" alt="{{ .Profil.NamaK }}">
+                <h1 class="text-2xl font-bold">{{ .Profil.NamaK }}</h1>
+                <p>Kepala Sekolah</p>
+            </div>
+            <div class="col-span-2 ms-5 py-auto space-y-2">
+                <h1 class="text-3xl font-semibold">Assalamualaikum Wr Wb</h1>
+                {{ range .Profil.Sambutan }}
+               <p>{{ . }}</p>
+                {{ end }}
+                <h1 class="font-semibold">Waalaikumsalam Wr Wb</h1>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="bg-[#0265af] text-white py-10 grid grid-cols-1 md:grid-cols-2 px-25 max-md:px-15 my-15">
+        <h1 class="col-span-2 text-4xl mb-10 ms-15">Visi dan Misi</h1>
+        <img class="my-auto max-md:hidden rounded-lg" src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b" alt="">
+        <div class="my-auto">
+            <h1 class="ms-10 text-3xl">Visi</h1>
+
+            <div class="max-md:ms-2 py-5 ms-15">
+                <p>{{ .Profil.Visi }}</p>
+            </ul>
+            </div>
+            <h1 class="ms-10 text-3xl">Misi</h1>
+            <div class="max-md:ms-2 pt-5 ms-15">
+                <ul class="list-disc list-inside leading-relaxed">
+                    {{ range .Profil.Misi }}
+                    <li>{{ . }}</li>
+                    {{ end }}
+                </ul>
+            </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <h1 class="text-4xl mx-10 mb-6 mt-10 ms-35">Sejarah SMKN 4 Tasikmalaya</h1>
+    <div class="container mx-auto p-8 px-15">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3">
+            <div class="col-span-2 my-auto">
+                <h1>{{ .Profil.Sejarah }}</h1>
+            </div>
+            <img class="max-md:hidden rounded-lg" src="https://web-sekolah-tawny.vercel.app/_nuxt/brsma.C4Xe_xko.jpg" alt="">
+        </div>
+        
+    </div>
+{{ end }}
